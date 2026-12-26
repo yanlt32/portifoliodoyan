@@ -1,872 +1,241 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yan Ladeia Tortelli - Portfólio</title>
-  <link rel="shortcut icon" href="image.png" type="image/x-icon">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  <style>
-    :root {
-      --primary: #4361ee;
-      --primary-dark: #3a56d4;
-      --secondary: #3f37c9;
-      --dark: #1a1a2e;
-      --light: #f8f9fa;
-      --gray: #6c757d;
-      --light-gray: #e9ecef;
-      --success: #4cc9f0;
-      --frontend: #4361ee;
-      --backend: #4cc9f0;
-      --tools: #f72585;
-      --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-      --transition: all 0.3s ease;
-    }
-    
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    body {
-      font-family: 'Poppins', sans-serif;
-      background-color: #f8f9fa;
-      color: var(--dark);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-    
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-    
-    /* Header */
-    .header {
-      background: linear-gradient(135deg, rgba(67, 97, 238, 0.05), rgba(76, 201, 240, 0.05));
-      border-radius: 16px;
-      box-shadow: var(--box-shadow);
-      padding: 30px;
-      margin: 30px 0;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      animation: fadeIn 0.8s ease-out;
-    }
-    
-    .header::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 8px;
-      background: linear-gradient(90deg, var(--primary), var(--success));
-    }
-    
-    .header img {
-      width: 150px;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 5px solid white;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-      margin-bottom: 20px;
-      transition: var(--transition);
-      z-index: 1;
-      position: relative;
-    }
-    
-    .header img:hover {
-      transform: scale(1.05);
-      box-shadow: 0 8px 25px rgba(67, 97, 238, 0.3);
-    }
-    
-    .profile-ring {
-      position: absolute;
-      top: 25px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      background: conic-gradient(var(--primary) 0% 75%, transparent 75% 100%);
-      z-index: 0;
-      animation: rotateRing 4s linear infinite;
-    }
-    
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--dark);
-      margin-bottom: 5px;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 10px rgba(67, 97, 238, 0.5);
-    }
-    
-    p.subtitle {
-      font-size: 1.1rem;
-      color: var(--gray);
-      margin-bottom: 20px;
-      font-weight: 400;
-    }
-    
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-top: 20px;
-    }
-    
-    .contact-links a {
-      color: var(--primary);
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 15px;
-      border-radius: 50px;
-      background-color: rgba(67, 97, 238, 0.1);
-      transition: var(--transition);
-      text-decoration: none;
-    }
-    
-    .contact-links a:hover {
-      background-color: var(--primary);
-      color: white;
-      transform: translateY(-3px);
-      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
-    }
-    
-    /* Sections */
-    .section {
-      background: white;
-      border-radius: 16px;
-      box-shadow: var(--box-shadow);
-      padding: 40px;
-      margin-bottom: 40px;
-      position: relative;
-      overflow: hidden;
-      animation: fadeInUp 0.8s ease-out;
-    }
-    
-    .section::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 5px;
-      height: 100%;
-      background: linear-gradient(to bottom, var(--primary), var(--success));
-      animation: pulseBar 2s ease-in-out infinite;
-    }
-    
-    h2 {
-      font-size: 1.8rem;
-      font-weight: 600;
-      color: var(--dark);
-      margin-bottom: 25px;
-      position: relative;
-      display: inline-block;
-    }
-    
-    h2::after {
-      content: '';
-      position: absolute;
-      bottom: -10px;
-      left: 0;
-      width: 50px;
-      height: 4px;
-      background: linear-gradient(90deg, var(--primary), var(--success));
-      border-radius: 2px;
-      transition: var(--transition);
-    }
-    
-    h2:hover::after {
-      width: 100px;
-    }
-    
-    /* Projects */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 25px;
-      margin-top: 30px;
-    }
-    
-    .project {
-      background: white;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-      transition: var(--transition);
-      border: 1px solid var(--light-gray);
-      position: relative;
-    }
-    
-    .project:hover {
-      transform: translateY(-10px) perspective(1000px) rotateX(2deg);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-      border-color: var(--primary);
-    }
-    
-    .project-thumb {
-      height: 200px;
-      background-size: cover;
-      background-position: center;
-      border-radius: 12px 12px 0 0;
-      transition: var(--transition);
-    }
-    
-    .project:hover .project-thumb {
-      filter: brightness(1.1);
-    }
-    
-    .project-content {
-      padding: 25px;
-    }
-    
-    .project strong {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--dark);
-      display: block;
-      margin-bottom: 10px;
-    }
-    
-    .project p {
-      color: var(--gray);
-      margin-bottom: 15px;
-      font-size: 0.95rem;
-    }
-    
-    .project-links {
-      display: flex;
-      gap: 15px;
-    }
-    
-    .project-links a {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 8px 15px;
-      border-radius: 50px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: var(--transition);
-      text-decoration: none;
-    }
-    
-    .project-links a:first-child {
-      background-color: var(--primary);
-      color: white;
-    }
-    
-    .project-links a:first-child:hover {
-      background-color: var(--primary-dark);
-      box-shadow: 0 0 15px rgba(67, 97, 238, 0.6);
-    }
-    
-    .project-links a:last-child {
-      background-color: var(--light-gray);
-      color: var(--dark);
-    }
-    
-    .project-links a:last-child:hover {
-      background-color: #dee2e6;
-    }
-    
-    .project-tech {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 15px;
-    }
-    
-    .project-tech span {
-      background: rgba(67, 97, 238, 0.2);
-      color: var(--dark);
-      padding: 5px 12px;
-      border-radius: 50px;
-      font-size: 0.8rem;
-      font-weight: 500;
-    }
-    
-    /* Tech List */
-    .tech-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 20px;
-    }
-    
-    .tech-list span {
-      padding: 8px 18px;
-      border-radius: 50px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: var(--transition);
-      box-shadow: 0 4px 10px rgba(67, 97, 238, 0.2);
-      color: white;
-    }
-    
-    .tech-list span.frontend {
-      background: linear-gradient(135deg, var(--frontend), var(--primary-dark));
-    }
-    
-    .tech-list span.backend {
-      background: linear-gradient(135deg, var(--success), #3ab0d4);
-    }
-    
-    .tech-list span.tools {
-      background: linear-gradient(135deg, var(--tools), #b5179e);
-    }
-    
-    .tech-list span:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
-    }
-    
-    /* Lists */
-    ul.custom-list {
-      list-style: none;
-    }
-    
-    ul.custom-list li {
-      padding: 12px 0;
-      padding-left: 35px;
-      position: relative;
-      border-bottom: 1px solid var(--light-gray);
-    }
-    
-    ul.custom-list li:last-child {
-      border-bottom: none;
-    }
-    
-    ul.custom-list li::before {
-      content: '\f058';
-      font-family: 'Font Awesome 6 Free';
-      font-weight: 900;
-      color: var(--primary);
-      position: absolute;
-      left: 0;
-      top: 12px;
-      font-size: 1.2rem;
-    }
-    
-    /* About Me */
-    .about-content {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-    }
-    
-    .about-card {
-      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-      padding: 25px;
-      border-radius: 12px;
-      border-left: 4px solid var(--primary);
-      transition: var(--transition);
-    }
-    
-    .about-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(67, 97, 238, 0.2);
-    }
-    
-    .about-card h3 {
-      font-size: 1.3rem;
-      margin-bottom: 15px;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    
-    .about-card h3 i {
-      font-size: 1.5rem;
-    }
-    
-    /* Badges */
-    .badges-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-top: 20px;
-    }
-    
-    .badge {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--light);
-      padding: 10px 15px;
-      border-radius: 50px;
-      font-weight: 500;
-      transition: var(--transition);
-    }
-    
-    .badge:hover {
-      background: var(--primary);
-      color: white;
-      transform: scale(1.05);
-    }
-    
-    .badge i {
-      font-size: 1.2rem;
-    }
-    
-    /* Skills */
-    .skills-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 20px;
-      margin-top: 20px;
-    }
-    
-    .skill-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px;
-      background: rgba(67, 97, 238, 0.1);
-      border-radius: 8px;
-      transition: var(--transition);
-    }
-    
-    .skill-item:hover {
-      transform: scale(1.05);
-      background: rgba(67, 97, 238, 0.2);
-    }
-    
-    .skill-item i {
-      color: var(--primary);
-      font-size: 1.2rem;
-    }
-    
-    .skill-progress {
-      width: 100%;
-      height: 5px;
-      background: var(--light-gray);
-      border-radius: 5px;
-      margin-top: 10px;
-    }
-    
-    .skill-progress-bar {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 5px;
-      transition: width 1s ease;
-    }
-    
-    /* Animations */
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    
-    @keyframes fadeInUp {
-      from { 
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to { 
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    @keyframes pulseBar {
-      0% { height: 100%; }
-      50% { height: 90%; }
-      100% { height: 100%; }
-    }
-    
-    @keyframes rotateRing {
-      0% { transform: translateX(-50%) rotate(0deg); }
-      100% { transform: translateX(-50%) rotate(360deg); }
-    }
-    
-    /* Responsive */
-    @media (max-width: 992px) {
-      .projects-grid {
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      }
-      
-      .about-content {
-        grid-template-columns: 1fr;
-      }
-      
-      .skills-container {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      }
-    }
-    
-    @media (max-width: 768px) {
-      .header {
-        padding: 25px 20px;
-        margin: 20px 0;
-      }
-      
-      h1 {
-        font-size: 2rem;
-      }
-      
-      .section {
-        padding: 30px;
-      }
-      
-      .contact-links {
-        gap: 10px;
-      }
-      
-      .contact-links a {
-        padding: 6px 12px;
-        font-size: 0.9rem;
-      }
-    }
-    
-    @media (max-width: 576px) {
-      .header img {
-        width: 120px;
-        height: 120px;
-      }
-      
-      .profile-ring {
-        width: 130px;
-        height: 130px;
-        top: 20px;
-      }
-      
-      h1 {
-        font-size: 1.8rem;
-      }
-      
-      p.subtitle {
-        font-size: 1rem;
-      }
-      
-      .section {
-        padding: 25px 20px;
-      }
-      
-      h2 {
-        font-size: 1.5rem;
-      }
-      
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .tech-list span {
-        padding: 6px 14px;
-        font-size: 0.85rem;
-      }
-      
-      ul.custom-list li {
-        padding-left: 30px;
-        font-size: 0.95rem;
-      }
-      
-      .project-links a {
-        padding: 6px 12px;
-        font-size: 0.85rem;
-      }
-      
-      .about-card {
-        padding: 20px;
-      }
-    }
-    
-    /* Footer */
-    .footer {
-      text-align: center;
-      padding: 20px;
-      color: var(--gray);
-      font-size: 0.9rem;
-    }
-    
-    .footer a {
-      color: var(--primary);
-      font-weight: 500;
-      text-decoration: none;
-    }
-    
-    .footer a:hover {
-      text-decoration: underline;
-      color: var(--primary-dark);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yan Tortelli | Desenvolvedor web e ServiceNow em São Paulo</title>
+<meta name="description" content="Sites, sistemas de agendamento, fila e delivery feitos por Yan Ladeia Tortelli, desenvolvedor web e analista ServiceNow em São Paulo.">
+<meta name="theme-color" content="#93c0e2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Yan Tortelli | Desenvolvedor web e ServiceNow">
+<meta property="og:description" content="Sites e sistemas para comércio de bairro: fila, agendamento, delivery e oficina.">
+<meta property="og:url" content="https://portifoliodoyan.vercel.app/">
+<meta property="og:image" content="https://portifoliodoyan.vercel.app/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://portifoliodoyan.vercel.app/">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <header class="header">
-      <div class="profile-ring"></div>
-      <img src="yan.jpg" alt="Yan Ladeia Tortelli">
-      <h1>Yan Ladeia Tortelli</h1>
-      <p class="subtitle">Desenvolvedor Full Stack Júnior | Especialista em Bots e Soluções Web</p>
-      <div class="contact-links">
-        <a href="https://github.com/yanlt32" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://www.linkedin.com/in/yan-tortelli-65501633b/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-        <a href="https://www.instagram.com/tortelliweb/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
-        <a href="tel:+5511962094589"><i class="fas fa-phone"></i> Telefone</a>
-      </div>
-    </header>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-    <section class="section">
-      <h2>Sobre Mim</h2>
-      <div class="about-content">
-        <div class="about-card">
-          <h3><i class="fas fa-bullseye"></i> Objetivos</h3>
-          <p>Meu objetivo é me tornar um desenvolvedor sênior full stack, especializado em soluções inovadoras com IA. Busco constantemente desafios que me permitam crescer profissionalmente e contribuir com projetos impactantes. Quero liderar equipes de desenvolvimento e criar soluções que realmente façam diferença na vida das pessoas.</p>
-        </div>
-        
-        <div class="about-card">
-          <h3><i class="fas fa-heart"></i> Paixão por Programação</h3>
-          <p>Programação não é apenas meu trabalho, é minha paixão. Não há um dia sequer em que eu não escreva pelo menos uma linha de código. Acredito que a tecnologia tem o poder de transformar o mundo e me dedico a aprender cada vez mais. Adoro resolver problemas complexos e criar soluções.</p>
-        </div>
-        
-        <div class="about-card">
-          <h3><i class="fas fa-brain"></i> Habilidades Complementares</h3>
-          <p>Sou especialista em metodologias ágeis (Scrum), design de interfaces (Figma) e trabalho em equipe. Tenho facilidade em aprender novas tecnologias rapidamente. Sou apaixonado por IA e utilizo ferramentas como Grok, DeepSeek e ChatGPT no meu dia a dia para aumentar minha produtividade e criatividade.</p>
-        </div>
-        
-        <div class="about-card">
-          <h3><i class="fas fa-users"></i> Perfil Profissional</h3>
-          <p>Sou naturalmente líder e gosto de motivar equipes para alcançar os melhores resultados. Minha abordagem combina pensamento estratégico com execução prática. Acredito na colaboração e no compartilhamento de conhecimento como pilares para o sucesso de qualquer projeto de tecnologia.</p>
-        </div>
-        
-        <div class="about-card">
-          <h3><i class="fas fa-campground"></i> Experiência Escoteira</h3>
-          <p>Atuo no ramo escoteiro como Pioneiro, onde desenvolvi habilidades de liderança, autonomia, criatividade e tomada de decisão. Minha participação no movimento escoteiro fortaleceu meu compromisso com o trabalho em equipe, a responsabilidade e a resolução de desafios de forma inovadora.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Habilidades Técnicas</h2>
-      <div class="skills-container">
-        <div class="skill-item">
-          <i class="fas fa-bolt"></i>
-          <span>Aprendizado Rápido</span>
-          <div class="skill-progress"><div class="skill-progress-bar" style="width: 90%;"></div></div>
-        </div>
-        <div class="skill-item">
-          <i class="fas fa-robot"></i>
-          <span>Especialista em IA</span>
-          <div class="skill-progress"><div class="skill-progress-bar" style="width: 85%;"></div></div>
-        </div>
-        <div class="skill-item">
-          <i class="fas fa-project-diagram"></i>
-          <span>Scrum Master</span>
-          <div class="skill-progress"><div class="skill-progress-bar" style="width: 80%;"></div></div>
-        </div>
-        <div class="skill-item">
-          <i class="fas fa-pen-fancy"></i>
-          <span>Figma Designer</span>
-          <div class="skill-progress"><div class="skill-progress-bar" style="width: 75%;"></div></div>
-        </div>
-        <div class="skill-item">
-          <i class="fas fa-users"></i>
-          <span>Trabalho em Equipe</span>
-          <div class="skill-progress"><div class="skill-progress-bar" style="width: 92%;"></div></div>
-        </div>
-        <div class="skill-item">
-          <i class="fas fa-chess-king"></i>
-          <span>Liderança</span>
-          <div class="skill-progress"><div class="skill-progress-bar" style="width: 88%;"></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Certificações Google Cloud</h2>
-      <div class="badges-container">
-        <a href="https://www.cloudskillsboost.google/public_profiles/ee9208d2-5b9c-4520-a50d-72f4913cfeea" target="_blank" class="badge">
-          <i class="fab fa-google"></i> Ver todas as minhas badges
-        </a>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Projetos</h2>
-      <div class="projects-grid">
-        <div class="project">
-          
-          <div class="project-content">
-            <strong>PascoaFeliz</strong>
-            <p>Site temático de Páscoa com design interativo e responsivo, hospedado no GitHub Pages.</p>
-            <div class="project-links">
-              <a href="https://yanlt32.github.io/pascoafeliz/" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Projeto</a>
-              <a href="https://github.com/yanlt32/pascoafeliz" target="_blank"><i class="fab fa-github"></i> Código</a>
-            </div>
-            <div class="project-tech">
-              <span>HTML5</span>
-              <span>CSS3</span>
-              <span>GitHub Pages</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="project">
-         
-          <div class="project-content">
-            <strong>AeMundi</strong>
-            <p>Plataforma educacional para promover intercâmbios e projetos colaborativos, com seções para eventos, depoimentos e formulários de contato.</p>
-            <div class="project-links">
-              <a href="https://ae-mundi.vercel.app/" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Projeto</a>
-              <a href="https://github.com/yanlt32/AeMundi.git" target="_blank"><i class="fab fa-github"></i> Código</a>
-            </div>
-            <div class="project-tech">
-              <span>React</span>
-              <span>CSS3</span>
-              <span>Vercel</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="project">
-          
-          <div class="project-content">
-            <strong>Bolo</strong>
-            <p>Site de apresentação de bolos com galeria de imagens, hospedado no GitHub Pages.</p>
-            <div class="project-links">
-              <a href="https://yanlt32.github.io/bolo/" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Projeto</a>
-              <a href="https://github.com/yanlt32/bolo" target="_blank"><i class="fab fa-github"></i> Código</a>
-            </div>
-            <div class="project-tech">
-              <span>HTML5</span>
-              <span>CSS3</span>
-              <span>GitHub Pages</span>
-            </div>
-          </div>
-        </div>
-        
-        <div class="project">
-          
-          <div class="project-content">
-            <strong>TecLove-teste</strong>
-            <p>Site para casais com contagem de dias, envio de fotos, planos e suporte.</p>
-            <div class="project-links">
-              <a href="https://yanlt32.github.io/TecLove-teste/" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Projeto</a>
-              <a href="https://github.com/yanlt32/TecLove-teste" target="_blank"><i class="fab fa-github"></i> Código</a>
-            </div>
-            <div class="project-tech">
-              <span>HTML5</span>
-              <span>JavaScript</span>
-              <span>GitHub Pages</span>
-            </div>
-          </div>
-        </div>
-        
-        <div class="project">
-          
-          <div class="project-content">
-            <strong>Sistema de Candidaturas</strong>
-            <p>Plataforma para upload de arquivos e envio de dados para bot do Telegram.</p>
-            <div class="project-links">
-              <a href="https://github.com/yanlt32/sistema-candidaturas" target="_blank"><i class="fab fa-github"></i> Código</a>
-            </div>
-            <div class="project-tech">
-              <span>Node.js</span>
-              <span>Telegram Bot API</span>
-              <span>JavaScript</span>
-            </div>
-          </div>
-        </div>
-        
-        <div class="project">
-         
-          <div class="project-content">
-            <strong>Jogo de Cartas Tech</strong>
-            <p>Jogo interativo "Sorte ou Azar" com temas de TI, desenvolvido em JavaScript.</p>
-            <div class="project-links">
-              <a href="https://yanlt32.github.io/gestaodeprojetos/" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Projeto</a>
-              <a href="https://github.com/yanlt32/gestaodeprojetos.git" target="_blank"><i class="fab fa-github"></i> Código</a>
-            </div>
-            <div class="project-tech">
-              <span>JavaScript</span>
-              <span>HTML5</span>
-              <span>CSS3</span>
-            </div>
-          </div>
-        </div>
-        
-        <div class="project">
-          
-          <div class="project-content">
-            <strong>docedonna</strong>
-            <p>Site de apresentação de produtos para minha namorada.</p>
-            <div class="project-links">
-              <a href="https://yanlt32.github.io/docedonna/" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Projeto</a>
-              <a href="https://github.com/yanlt32/docedonna.git" target="_blank"><i class="fab fa-github"></i> Código</a>
-            </div>
-            <div class="project-tech">
-              <span>HTML5</span>
-              <span>CSS3</span>
-              <span>GitHub Pages</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Tecnologias</h2>
-      <div class="tech-list">
-        <span class="backend">Node.js</span>
-        <span class="backend">Express</span>
-        <span class="frontend">JavaScript</span>
-        <span class="frontend">React</span>
-        <span class="frontend">React Native</span>
-        <span class="tools">Expo</span>
-        <span class="backend">SQLite</span>
-        <span class="frontend">HTML5</span>
-        <span class="frontend">CSS3</span>
-        <span class="backend">Telegram Bot API</span>
-        <span class="backend">WhatsApp Web API</span>
-        <span class="backend">Django</span>
-        <span class="tools">PM2</span>
-        <span class="tools">AWS</span>
-        <span class="tools">Render</span>
-        <span class="tools">Git/GitHub</span>
-        <span class="tools">GitHub Pages</span>
-        <span class="tools">Scrum</span>
-        <span class="tools">Figma</span>
-        <span class="tools">IA Tools</span>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Formação</h2>
-      <ul class="custom-list">
-        <li>Tecnólogo em Gestão da TI – UNICID (2025)</li>
-        <li>Análise e Desenvolvimento de Sistemas – SENAI Morvan Figueiredo (2024)</li>
-        <li>Ensino Médio – SESI (2024)</li>
-      </ul>
-    </section>
-
-    <section class="section">
-      <h2>Certificações</h2>
-      <ul class="custom-list">
-        <li>Microsoft Power Platform Fundamentals</li>
-        <li>Google Cloud Associate Cloud Engineer</li>
-        <li>AWS Certified Cloud Practitioner</li>
-        <li>Cisco Certified Technician (CCT)</li>
-        <li>Curso de TI e Manutenção de Celulares – Mega Top</li>
-      </ul>
-    </section>
-
-    <footer class="footer">
-      <p>© 2025 Yan Ladeia Tortelli. Todos os direitos reservados.</p>
-      <p>Desenvolvido com <i class="fas fa-heart" style="color: #e74c3c;"></i> por <a href="https://github.com/yanlt32" target="_blank">Yan Tortelli</a></p>
-    </footer>
+<header class="topo">
+  <div class="wrap topo-in">
+    <a class="marca" href="#inicio"><img src="assets/logo.png" alt="" width="40" height="40"><span>Yan Tortelli</span></a>
+    <nav aria-label="Principal">
+      <a href="#projetos">Projetos</a>
+      <a href="#servicenow">ServiceNow</a>
+      <a class="nav-sobre" href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
   </div>
+</header>
+
+<main id="conteudo">
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <h1>Sites e sistemas para comércio de bairro</h1>
+    <div class="hero-linha">
+      <p>Sou Yan Tortelli, desenvolvedor em São Paulo. Faço a tela que o cliente usa no celular, o painel de quem trabalha no balcão e deixo tudo publicado.</p>
+      <div class="acoes">
+        <a class="botao" href="https://wa.me/5511962094589">Chamar no WhatsApp</a>
+        <a class="botao claro" href="#projetos">Ver projetos</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap fones">
+    <img class="fone" src="assets/projetos/jackson-cel.webp" width="600" height="1298" alt="Agendamento da Jackson Barbearia no celular, com lista de serviços e preços">
+    <img class="fone" src="assets/projetos/chico-links.webp" width="600" height="1298" alt="Página de links do Chico Grill no celular, com o hambúrguer triplo de costela">
+    <img class="fone" src="assets/projetos/fila-cel.webp" width="600" height="1298" alt="Tela de senha da Barbearia do Wagner no celular">
+    <img class="fone" src="assets/projetos/protte-cel.webp" width="600" height="1298" alt="Site da Protte Odonto no celular">
+    <img class="fone" src="assets/projetos/hotz-cel.webp" width="600" height="1298" alt="Sistema da oficina Hotz Car no celular">
+  </div>
+</section>
+
+<div id="projetos" class="ancora"></div>
+
+<section class="faixa fila">
+  <div class="wrap lado">
+    <div class="texto">
+      <h2>Fila da Barbearia do Wagner</h2>
+      <p>No fim do ano a barbearia atende por ordem de chegada. O cliente escolhe o barbeiro, pega a senha pelo celular e acompanha a vez dele, enquanto a TV do salão chama o próximo.</p>
+      <p>São dois barbeiros, cada um com a própria fila, e um painel com senha para os dois.</p>
+      <p class="tec">Node.js, Express, SQLite</p>
+      <a class="elo" href="https://github.com/yanlt32/OrdemdeChegada">Ver código da fila</a>
+    </div>
+    <img class="tela" loading="lazy" src="assets/projetos/fila-tv.webp" width="1440" height="900" alt="TV da barbearia chamando as senhas 1 e 2, com os próximos da fila embaixo">
+  </div>
+</section>
+
+<section class="faixa chico">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2>Chico Grill</h2>
+      <div>
+        <p>Três endereços para a mesma rede de hamburguerias: o site com cardápio e unidades, a página de links do Instagram que leva ao pedido, e o site da fábrica que abastece as lojas.</p>
+        <p class="tec">HTML, CSS, JavaScript, Vercel</p>
+        <p class="elos">
+          <a class="elo" href="https://www.chicogrill.com.br/">Ver site</a>
+          <a class="elo" href="https://linktree-chicogrill.vercel.app">Ver página de links</a>
+          <a class="elo" href="https://chicoindustria.vercel.app">Ver site da fábrica</a>
+        </p>
+      </div>
+    </div>
+    <div class="dupla vira">
+      <img class="fone" loading="lazy" src="assets/projetos/chico-links.webp" width="600" height="1298" alt="Página de links do Chico Grill no celular">
+      <img class="tela" loading="lazy" src="assets/projetos/chico-site.webp" width="1440" height="900" alt="Site do Chico Grill">
+    </div>
+  </div>
+</section>
+
+<section class="faixa protte">
+  <div class="wrap lado inverso">
+    <div class="texto">
+      <h2>Protte Odonto</h2>
+      <p>Site da ortodontista Samanta Protte, no Tatuapé. Apresenta os tratamentos, explica quando o alinhador serve e leva o paciente para agendar a avaliação.</p>
+      <p class="tec">HTML, CSS, JavaScript, Vercel</p>
+      <a class="elo" href="https://protteodonto.vercel.app">Ver site da clínica</a>
+    </div>
+    <img class="tela" loading="lazy" src="assets/projetos/protte.webp" width="1440" height="900" alt="Página inicial da Protte Odonto com a foto da doutora segurando um alinhador">
+  </div>
+</section>
+
+<section class="faixa hotz">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2>Auto Mecânica Hotz Car</h2>
+      <div>
+        <p>O sistema do dia a dia da oficina. Digita a placa e o carro volta com dono, histórico e fotos. A ordem de serviço anda por etapas até a entrega, e o orçamento sai pelo WhatsApp.</p>
+        <p>Letra grande e botão grande, porque quem usa está com a mão na graxa.</p>
+        <p class="tec">Node.js, Express, EJS, SQLite</p>
+      </div>
+    </div>
+    <div class="dupla">
+      <img class="tela" loading="lazy" src="assets/projetos/hotz.webp" width="1440" height="900" alt="Painel da oficina com carros no pátio, trocas de óleo e horários do dia">
+      <img class="fone" loading="lazy" src="assets/projetos/hotz-cel.webp" width="600" height="1298" alt="O mesmo painel da oficina no celular">
+    </div>
+  </div>
+</section>
+
+<section class="faixa live">
+  <div class="wrap lado">
+    <div class="texto">
+      <h2>Jogos para live do TikTok</h2>
+      <p>Dez jogos que o público controla pelo chat: comentário vira palpite e presente vira jogada. Cada um abre em uma janela vertical, pronta para o OBS ou o LIVE Studio.</p>
+      <p class="tec">Node.js puro, sem dependências</p>
+    </div>
+    <div class="jogos">
+      <img class="jogo" loading="lazy" src="assets/projetos/live-caca.webp" width="600" height="1069" alt="Caça-palavras da live">
+      <img class="jogo" loading="lazy" src="assets/projetos/live-corrida.webp" width="600" height="1069" alt="Corrida do Fundo do Mar, com tartaruga, caracol, siri e polvo">
+      <img class="jogo" loading="lazy" src="assets/projetos/live-palavras.webp" width="600" height="1069" alt="Acerte as Palavras, rodada com o tema cinema">
+    </div>
+  </div>
+</section>
+
+<section class="mais">
+  <div class="wrap">
+    <h2>Mais sites e sistemas</h2>
+    <ul class="grade">
+      <li><a href="https://muringasbbq.vercel.app"><span class="quadro"><img loading="lazy" src="assets/projetos/muringas.webp" width="960" height="600" alt=""></span><h3>Muringa's Burger & BBQ</h3><p>Site de hamburgueria da Zona Leste, com cardápio e delivery.</p></a></li>
+      <li><a href="https://pointdosmaloka.vercel.app"><span class="quadro"><img loading="lazy" src="assets/projetos/point.webp" width="960" height="600" alt=""></span><h3>Point dos Malokas</h3><p>Site da lanchonete de açaí, hambúrguer e pastel.</p></a></li>
+      <li><a href="https://espetinhobrazil.vercel.app"><span class="quadro"><img loading="lazy" src="assets/projetos/espetinhos.webp" width="960" height="600" alt=""></span><h3>Espetinhos Brazil</h3><p>Site com cardápio, galeria e pedido pelo WhatsApp.</p></a></li>
+      <li><a href="https://github.com/yanlt32/agendamentobarbearia"><span class="quadro"><img loading="lazy" src="assets/projetos/jackson.webp" width="960" height="600" alt=""></span><h3>Jackson Barbearia</h3><p>Agendamento online, clientes, produtos e financeiro.</p></a></li>
+      <li><div><span class="quadro"><img loading="lazy" src="assets/projetos/barbapro.webp" width="960" height="600" alt=""></span><h3>BarbaPRO</h3><p>Caixa de dois barbeiros, com fiado, mensalistas e resumo da semana.</p></div></li>
+      <li><a href="https://github.com/yanlt32/produtinhosdoparaguai"><span class="quadro"><img loading="lazy" src="assets/projetos/produtinhos.webp" width="960" height="600" alt=""></span><h3>Produtinhos do Paraguai</h3><p>Loja com carrinho, conta de cliente, Mercado Pago e painel.</p></a></li>
+      <li><a href="https://github.com/yanlt32/futdosgordo"><span class="quadro par fut"><img loading="lazy" src="assets/projetos/fut-1.webp" width="600" height="1298" alt=""><img loading="lazy" src="assets/projetos/fut-2.webp" width="600" height="1298" alt=""></span><h3>Fut dos Gordo</h3><p>Sorteia os times, cronometra e marca o placar da pelada.</p></a></li>
+      <li><div><span class="quadro par portal"><img loading="lazy" src="assets/projetos/portal-1.webp" width="390" height="844" alt=""></span><h3>Portal Aviva</h3><p>Portal de membros de uma igreja, com agenda, estudos e pedidos de oração.</p></div></li>
+      <li><a href="https://ardsystemtelecom.com.br/"><span class="quadro"><img loading="lazy" src="assets/projetos/ardsystem.webp" width="960" height="600" alt=""></span><h3>ArdSystem Telecom</h3><p>Site de instalação e segurança eletrônica, com Rikelmy Anacleto.</p></a></li>
+      <li><a href="https://yrsystems.vercel.app"><span class="quadro"><img loading="lazy" src="assets/projetos/yrsystems.webp" width="960" height="600" alt=""></span><h3>YR Systems</h3><p>Site da minha parceria com o Rikelmy, em português e inglês.</p></a></li>
+      <li><a href="https://clatapuai.vercel.app"><span class="quadro"><img loading="lazy" src="assets/projetos/tapuia.webp" width="960" height="600" alt=""></span><h3>Clã Pioneiro Tapuia</h3><p>Site do clã escoteiro, com membros, atividades e galeria.</p></a></li>
+      <li><a href="https://ae-mundi.vercel.app"><span class="quadro"><img loading="lazy" src="assets/projetos/aemundi.webp" width="960" height="600" alt=""></span><h3>A.E. Mundi</h3><p>Site de um projeto de intercâmbio estudantil.</p></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="lista-sec">
+  <div class="wrap">
+    <h2>Outros projetos</h2>
+    <ul class="lista">
+      <li><h3><a href="https://github.com/yanlt32/Scanner-Fiscal-Inteligente">Scanner Fiscal Inteligente</a></h3><p>Consulta a situação de um CNPJ em vários órgãos, para contadores.</p><span>React, TypeScript, Prisma</span></li>
+      <li><h3><a href="https://github.com/yanlt32/deliverypointdosmaloka">Delivery Point dos Malokas</a></h3><p>Cardápio, Pix com QR Code, rastreio do pedido e painel da loja.</p><span>Node.js, SQLite</span></li>
+      <li><h3><a href="https://github.com/yanlt32/chico-grill-delivery">Chico Grill Delivery</a></h3><p>Telas do cliente, da cozinha e do motoboy em tempo real.</p><span>Socket.IO, PostgreSQL</span></li>
+      <li><h3><a href="https://github.com/yanlt32/ecommerce-chicogrill">E-commerce Chico Grill</a></h3><p>Loja com busca, favoritos, conta e checkout.</p><span>Next.js, React</span></li>
+      <li><h3>Açaí Premium Delivery</h3><p>Loja, painel, cupons, fidelidade e bot de WhatsApp.</p><span>Next.js, PostgreSQL, Redis</span></li>
+      <li><h3><a href="https://github.com/Rikelmydev/HARUYAMA">Fila do Haruyama Sushi</a></h3><p>Fila de mesas para restaurante, com Rikelmy Anacleto.</p><span>Node.js, WebSocket</span></li>
+      <li><h3><a href="https://github.com/yanlt32/agendamentodeunha">Studio de Unhas</a></h3><p>Agendamento online com lembrete para a cliente.</p><span>Node.js, Express</span></li>
+      <li><h3>GymCoach</h3><p>Treinos, avaliações e assinaturas para personal trainer.</p><span>Next.js, Prisma, Stripe</span></li>
+      <li><h3><a href="https://github.com/yanlt32/TEAMFLOW">MindTrack</a></h3><p>Registro diário de humor da equipe, com painel do gestor.</p><span>Node.js, SQLite, JWT</span></li>
+      <li><h3><a href="https://github.com/yanlt32/SmartGate">SmartGate Acadêmico</a></h3><p>Protótipo de catraca virtual com câmera e matrícula.</p><span>Node.js, SQLite</span></li>
+      <li><h3><a href="https://sistema-de-gest-o-escolar.vercel.app">EP Educa</a></h3><p>Sistema de gestão escolar.</p><span>Express, SQL</span></li>
+      <li><h3><a href="https://tables-sql.vercel.app">SisGESC</a></h3><p>Modelagem de banco escolar, do DDL ao OLAP.</p><span>SQL</span></li>
+      <li><h3><a href="https://github.com/yanlt32/linkafiliado">Bot de afiliados</a></h3><p>Publica ofertas todo dia em grupos de Telegram e WhatsApp.</p><span>Node.js, cron</span></li>
+      <li><h3>Busca de Clientes</h3><p>Encontra comércios de uma cidade que ainda não têm site.</p><span>Node.js, Google Places</span></li>
+      <li><h3>Painel de Vagas</h3><p>Busca vagas e cursos por currículo e guarda as candidaturas.</p><span>Node.js, IA</span></li>
+      <li><h3>Skin Care Planner</h3><p>Rotina de cuidados com a pele, com lembretes no computador.</p><span>Node.js, Express</span></li>
+      <li><h3><a href="https://github.com/yanlt32/mordomo">O Mordomo Gastronomia</a></h3><p>Cardápio de massas e comida caseira congelada.</p><span>HTML, CSS</span></li>
+      <li><h3>Sistema de Candidaturas</h3><p>Recebe currículos e envia para um bot do Telegram.</p><span>Node.js, Telegram</span></li>
+    </ul>
+    <p class="primeiros">Os primeiros, de 2025: <a href="https://yanlt32.github.io/pascoafeliz/">Páscoa Feliz</a>, <a href="https://yanlt32.github.io/bolo/">Bolo</a>, <a href="https://yanlt32.github.io/TecLove-teste/">TecLove</a>, <a href="https://yanlt32.github.io/docedonna/">Doce Donna</a> e <a href="https://yanlt32.github.io/gestaodeprojetos/">Sorte ou Azar</a>.</p>
+  </div>
+</section>
+
+<section class="snow" id="servicenow">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2>ServiceNow na Kyndryl</h2>
+      <p>Entrei como jovem aprendiz em agosto de 2025 e fui efetivado como analista em junho de 2026, na sustentação e no desenvolvimento para um cliente enterprise.</p>
+    </div>
+    <div class="snow-corpo">
+      <dl>
+        <div><dt>Catálogo</dt><dd>Itens e Record Producers para RH, Financeiro, Facilities, TI e Segurança.</dd></div>
+        <div><dt>Fluxos</dt><dd>Aprovações por alçada e roteamento de grupos no Flow Designer.</dd></div>
+        <div><dt>Scripts</dt><dd>Script Includes, Client Scripts, UI Policies e Background Scripts.</dd></div>
+        <div><dt>CMDB</dt><dd>Cargas em massa e novos campos nas tabelas de CI.</dd></div>
+        <div><dt>Suporte</dt><dd>Incidentes resolvidos em DEV, QA e PRD.</dd></div>
+      </dl>
+      <ul class="grade duas">
+        <li><a href="https://csa-psi.vercel.app"><span class="quadro"><img loading="lazy" src="assets/projetos/csa.webp" width="960" height="600" alt=""></span><h3>Simulado CSA</h3><p>385 questões para a certificação, com foco no que você mais erra. Uso para a minha própria prova.</p></a></li>
+        <li><a href="https://servicenow-theta.vercel.app"><span class="quadro"><img loading="lazy" src="assets/projetos/snowhelper.webp" width="960" height="600" alt=""></span><h3>Snow Helper</h3><p>Mensagens, scripts e atalhos prontos para a rotina de suporte.</p></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="wrap sobre-in">
+    <img src="assets/yan.webp" loading="lazy" width="720" height="900" alt="Yan Tortelli">
+    <div>
+      <h2>Yan Ladeia Tortelli</h2>
+      <p>Moro na Zona Leste de São Paulo, e boa parte dos meus clientes também é daqui. Trabalho como freelancer desde janeiro de 2025, no perfil tortelliweb.</p>
+      <p>Uso IA todos os dias para programar mais rápido. Também sou pioneiro no movimento escoteiro, onde aprendi a trabalhar em grupo.</p>
+      <dl class="formacao">
+        <div><dt>2025 a 2026</dt><dd>Tecnólogo em Gestão da TI, UNICID</dd></div>
+        <div><dt>2023 a 2024</dt><dd>Técnico em Análise e Desenvolvimento de Sistemas, SENAI</dd></div>
+        <div><dt>Em preparação</dt><dd>Certificação ServiceNow CSA</dd></div>
+      </dl>
+      <a class="elo" href="https://www.cloudskillsboost.google/public_profiles/ee9208d2-5b9c-4520-a50d-72f4913cfeea">Ver badges do Google Cloud</a>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="wrap">
+    <h2>Precisa de um site, um sistema ou um analista ServiceNow?</h2>
+    <a class="botao" href="https://wa.me/5511962094589">Chamar no WhatsApp</a>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/yan-tortelli-65501633b/">LinkedIn</a></li>
+      <li><a href="https://github.com/yanlt32">GitHub</a></li>
+      <li><a href="https://www.instagram.com/tortelliweb/">Instagram</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap"><span>Yan Ladeia Tortelli, São Paulo</span><a href="#inicio">Voltar ao topo</a></div></footer>
 </body>
 </html>
